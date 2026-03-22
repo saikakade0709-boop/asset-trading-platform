@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trading Platform</title>
+</head>
+<body>
+<h1>💰 Asset Trading</h1>
+
+<h2 id="balance"></h2>
+<h3>Price: ₹<span id="price"></span></h3>
+<h3>Your Assets: <span id="qty"></span></h3>
+
+<button onclick="buy()">Buy</button>
+<button onclick="sell()">Sell</button>
+
+<script>
+const API = "http://localhost:5000";
+
+async function load() {
+  let res = await fetch(API + "/data");
+  let data = await res.json();
+
+  document.getElementById("balance").innerText = "Balance: ₹" + data.balance;
+  document.getElementById("price").innerText = data.price;
+  document.getElementById("qty").innerText = data.quantity;
+}
+
+async function buy() {
+  await fetch(API + "/buy", { method: "POST" });
+  load();
+}
+
+async function sell() {
+  await fetch(API + "/sell", { method: "POST" });
+  load();
+}
+
+load();
+</script>
+</body>
+</html>
